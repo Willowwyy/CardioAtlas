@@ -45,7 +45,7 @@
 │   ├── validate.mjs            # 无依赖数据结构校验
 │   └── test_page.py            # Playwright 端到端测试
 ├── .github/
-│   ├── workflows/pages.yml     # 校验 + GitHub Pages 部署
+│   ├── workflows/validate.yml  # 数据校验（push / PR）
 │   └── ISSUE_TEMPLATE/dataset-suggestion.yml
 ├── README.md
 ├── SOURCES.md                  # 主要来源、口径与去重说明
@@ -84,13 +84,14 @@ node tests/validate.mjs
 
 ## 发布方式
 
-仓库使用 GitHub Actions 部署 `docs/` 到 GitHub Pages：
+仓库使用 GitHub Pages 的 **分支发布**，这是最稳定、无需额外 API 权限的方式：
 
-1. push 到 `main`；
-2. `validate` job 运行 `node tests/validate.mjs`；
-3. `deploy` job 使用 `actions/configure-pages`、`actions/upload-pages-artifact` 和 `actions/deploy-pages` 发布 `docs/`。
+1. 打开 **Settings → Pages → Build and deployment**；
+2. **Source** 选择 **Deploy from a branch**；
+3. **Branch** 选择 `main`，**Folder** 选择 `/docs`；
+4. 点击 **Save**。GitHub Pages 会发布 `docs/`，之后每次 push 到 `main` 自动更新。
 
-首次运行时，工作流会尝试自动启用 Pages（`enablement: true`）。如果仓库策略不允许自动启用，可在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，再重新运行工作流。
+`.github/workflows/validate.yml` 会在 push / PR 时运行 `node tests/validate.mjs`，校验数据结构和 57 条目录完整性；它不负责部署。首次启用 Pages 必须由仓库所有者在网页上完成，因为 GitHub 的默认 Actions token 没有创建 Pages 站点的权限。
 
 ## 数据边界
 
