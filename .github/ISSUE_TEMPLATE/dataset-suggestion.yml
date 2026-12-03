@@ -1,0 +1,82 @@
+name: Dataset suggestion
+description: 推荐一项心脏医学数据集，或修正现有条目
+title: "[Dataset] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢补充。请优先使用官方挑战赛、机构、PhysioNet、Zenodo、Figshare、Hugging Face 或作者仓库的链接。
+        数量请带单位，并说明是患者、检查、三维体积、视频、记录还是图像。
+  - type: input
+    id: dataset-name
+    attributes:
+      label: 数据集名称
+      placeholder: 例如：ACDC、PTB-XL、EchoNet-Dynamic
+    validations:
+      required: true
+  - type: input
+    id: source-url
+    attributes:
+      label: 官方来源 URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: modalities
+    attributes:
+      label: 模态
+      multiple: true
+      options:
+        - MRI
+        - CT
+        - 超声
+        - X线
+        - ECG
+        - 多模态
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: tasks
+    attributes:
+      label: 研究任务
+      placeholder: 分割；分类；功能评估；检测；波形分析；重建；报告生成
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: 规模与单位
+      placeholder: 例如：150 名患者；10,030 段视频；21,799 条记录
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: 获取方式
+      options:
+        - 直接获取
+        - 注册 / 申请
+        - 待核实
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: 许可证 / 数据使用协议
+      placeholder: 例如：CC BY 4.0；CC BY-NC-SA 4.0；仅学术研究；待确认
+  - type: textarea
+    id: notes
+    attributes:
+      label: 备注
+      description: 版本、子集、测试标签、数量冲突、是否需要费用等
+      placeholder: 请说明任何可能影响可复现性的口径。
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: 确认
+      options:
+        - label: 我提供的是官方或作者发布的来源，不是未注明出处的二手镜像
+          required: true
+        - label: 我理解 CardioAtlas 只做目录索引，不授予原始数据的使用许可
+          required: true

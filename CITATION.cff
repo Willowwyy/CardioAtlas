@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use CardioAtlas, please cite this repository and the original data providers."
+title: "CardioAtlas: A Curated Index of Cardiac Medical Datasets"
+abstract: "A static, searchable catalog of 57 cardiac MRI, CT, ultrasound, coronary angiography, ECG, and heart-containing multimodal datasets. Each entry records modality, task, size with its source unit, release year, access conditions, and license."
+authors:
+  - name: "Willowwyy"
+version: "1.0.0"
+date-released: "2026-12-03"
+url: "https://willowwyy.github.io/CardioAtlas/"
+repository-code: "https://github.com/Willowwyy/CardioAtlas"
+license: MIT
+keywords:
+  - cardiac
+  - medical-imaging
+  - echocardiography
+  - cardiac-mri
+  - ecg
+  - dataset-catalog
+  - research-data
+notes: "Code is MIT-licensed. Catalog metadata is CC BY 4.0. Original datasets retain their own licenses and access conditions; CardioAtlas does not grant data-use permissions."
